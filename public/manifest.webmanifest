@@ -1,0 +1,15 @@
+{
+  "name": "XGestion – Gestion d'entreprise",
+  "short_name": "XGestion",
+  "description": "Prestations, ventes, stocks, facturation et finances.",
+  "lang": "fr",
+  "start_url": "/dashboard",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#ffffff",
+  "theme_color": "#0b1b3b",
+  "icons": [
+    { "src": "/brand/logo.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
