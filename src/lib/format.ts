@@ -33,6 +33,18 @@ export function fmtDateTime(d: string | Date | null | undefined, tz: string = DE
   }).format(dt);
 }
 
+export function greeting(tz: string = DEFAULT_TZ, date: Date = new Date()): string {
+  const hour = Number(new Intl.DateTimeFormat("en-GB", {
+    timeZone: tz,
+    hour: "2-digit",
+    hourCycle: "h23",
+  }).format(date));
+  if (hour < 5) return "Bonne nuit";
+  if (hour < 12) return "Bonjour";
+  if (hour < 18) return "Bon après-midi";
+  return "Bonsoir";
+}
+
 /** Date du jour AAAA-MM-JJ dans le fuseau donné */
 export function today(tz: string = DEFAULT_TZ): string {
   return new Intl.DateTimeFormat("en-CA", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());

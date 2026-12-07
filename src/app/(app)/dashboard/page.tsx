@@ -13,7 +13,7 @@ import {
 import { db } from "@/db";
 import { invoices, products, sales } from "@/db/schema";
 import { pageCtx } from "@/lib/auth";
-import { fmtDate, fmtMoney } from "@/lib/format";
+import { fmtDate, fmtMoney, greeting } from "@/lib/format";
 import { Badge, Card, PageHeader } from "@/components/ui";
 import { BarChart, DonutChart } from "@/components/dashboard-charts";
 
@@ -91,7 +91,7 @@ export default async function DashboardPage() {
 
   return (
     <div className="space-y-6">
-      <PageHeader title={`Bonjour, ${ctx.user.fullName}`} subtitle={`Tableau de bord de ${org.name}`}>
+      <PageHeader title={`${greeting(settings.timezone)}, ${ctx.user.fullName}`} subtitle={`Tableau de bord de ${org.name}`}>
         <Link href="/ventes/nouvelle" className="btn-primary"><Plus className="h-4 w-4" /> Nouvelle vente</Link>
         <Link href="/factures/nouvelle" className="btn-outline"><FileText className="h-4 w-4" /> Nouvelle facture</Link>
       </PageHeader>
